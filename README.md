@@ -287,6 +287,18 @@ curl http://localhost:8080/test/config
 - Dify API调用成功率
 - 内存和CPU使用率
 
+## 📚 官方文档参考
+
+项目涉及的企业微信智能对话接口可参考以下官方文档：
+
+- [智能对话 API 概述](https://developer.work.weixin.qq.com/document/path/100719)
+- [事件消息结构](https://developer.work.weixin.qq.com/document/path/101027)
+- [流式消息接口](https://developer.work.weixin.qq.com/document/path/101031)
+- [模板卡片发送](https://developer.work.weixin.qq.com/document/path/101032)
+- [模板卡片事件回调](https://developer.work.weixin.qq.com/document/path/101033)
+
+更多说明见 [docs/enterprise-wechat-apis.md](docs/enterprise-wechat-apis.md)。
+
 ## 🤝 贡献指南
 
 1. Fork项目

@@ -370,8 +370,9 @@ public class WeWorkCallbackController {
     /**
      * 处理模板卡片事件
      * 当用户点击模板卡片按钮时触发
+     * 参考：https://developer.work.weixin.qq.com/document/path/101033
      *
-     * @param messageJson JSON格式的事件详情
+     * @param eventObj JSON格式的事件详情
      * @param fromUser     用户ID
      * @param toUser       机器人ID
      * @param timestamp    时间戳

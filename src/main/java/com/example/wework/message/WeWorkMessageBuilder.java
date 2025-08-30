@@ -13,6 +13,7 @@ import java.util.List;
  * 企业微信消息构建器
  * 基于企业微信官方文档的消息格式规范
  * 支持多种消息类型：文本、流式消息、模板卡片等
+ * 参考：https://developer.work.weixin.qq.com/document/path/100719
  */
 @Slf4j
 @Service
