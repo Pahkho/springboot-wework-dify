@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: wework-dify-integration
+  profiles:
+    active: dev
+
+# 企业微信配置
+wework:
+  token: ${WEWORK_TOKEN:4kc}
+  corp-id: ${WEWORK_CORP_ID:}
+  encoding-aes-key: ${WEWORK_ENCODING_AES_KEY:63mkWxXN4uHIKBh2hEPDdH31EnPeIcDNyvFDYwIqf6D}
+  # URL验证只在启动时进行，不在每次消息处理时验证
+  url-verification:
+    enabled: true
+    # 验证成功后缓存结果，避免重复验证
+    cache-duration: 3600 # 秒
+
+# Dify AI配置
+dify:
+  base-url: ${DIFY_BASE_URL:https://api.dify.ai}
+  api-key: ${DIFY_API_KEY:app-your-api-key-here}
+  timeout: ${DIFY_TIMEOUT:30000} # 毫秒
+  retry:
+    max-attempts: 3
+    delay: 1000 # 毫秒
+
+# 日志配置
+logging:
+  level:
+    com.example.wework: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+---
+# 开发环境配置
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+logging:
+  level:
+    root: INFO
+    com.example.wework: DEBUG
+
+---
+# 生产环境配置
+spring:
+  config:
+    activate:
+      on-profile: prod
+      
+logging:
+  level:
+    root: WARN
+    com.example.wework: INFO
+
+# 生产环境安全配置
+wework:
+  url-verification:
+    # 生产环境建议禁用URL验证缓存，每次都验证
+    cache-duration: 0
